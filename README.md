@@ -30,7 +30,3 @@ inventory, crypto-agility, and post-quantum readiness.
 
 Under Development
 
-sample
-sample 2
-sample 3
-sample 3
