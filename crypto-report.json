@@ -1,0 +1,117 @@
+{
+  "project": "CryptoBOM-Guard",
+  "version": "0.1.0",
+  "schema_version": "1.0",
+  "module": "Multi-Layer Crypto Scanner",
+  "scan_target": "test_project",
+  "overall_risk": "HIGH",
+  "scan_complete": true,
+  "summary": {
+    "libraries": 5,
+    "algorithms": 5,
+    "high_risk": 1,
+    "medium_risk": 1,
+    "low_risk": 3,
+    "files_scanned": 2,
+    "failed_files": 0,
+    "syntax_error_files": 0
+  },
+  "files": [
+    {
+      "file_path": "test_project/app.py",
+      "imports": [
+        {
+          "library": "hashlib",
+          "line": 1
+        },
+        {
+          "library": "ssl",
+          "line": 2
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "MD5",
+          "function": "hashlib.md5",
+          "line": 6,
+          "risk": "HIGH",
+          "classification": "Insecure for cryptographic integrity"
+        },
+        {
+          "algorithm": "SHA-256",
+          "function": "hashlib.sha256",
+          "line": 7,
+          "risk": "LOW",
+          "classification": "Acceptable for appropriate uses"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "HIGH",
+      "summary": {
+        "libraries": 2,
+        "algorithms": 2,
+        "high_risk": 1,
+        "medium_risk": 0,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    },
+    {
+      "file_path": "test_project/utils/security.py",
+      "imports": [
+        {
+          "library": "hashlib",
+          "line": 1
+        },
+        {
+          "library": "hmac",
+          "line": 2
+        },
+        {
+          "library": "cryptography",
+          "line": 3
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "SHA-1",
+          "function": "hashlib.sha1",
+          "line": 7,
+          "risk": "MEDIUM",
+          "classification": "Deprecated for collision-sensitive uses"
+        },
+        {
+          "algorithm": "SHA-384",
+          "function": "hashlib.sha384",
+          "line": 8,
+          "risk": "LOW",
+          "classification": "Acceptable for appropriate uses"
+        },
+        {
+          "algorithm": "SHA-512",
+          "function": "hashlib.sha512",
+          "line": 9,
+          "risk": "LOW",
+          "classification": "Acceptable for appropriate uses"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "MEDIUM",
+      "summary": {
+        "libraries": 3,
+        "algorithms": 3,
+        "high_risk": 0,
+        "medium_risk": 1,
+        "low_risk": 2,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    }
+  ],
+  "disclaimer": "Risk ratings are preliminary and context-dependent. Only supported cryptographic patterns are detected."
+}
