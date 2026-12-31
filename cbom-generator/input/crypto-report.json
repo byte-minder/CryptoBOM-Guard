@@ -1,0 +1,276 @@
+{
+  "project": "CryptoBOM-Guard",
+  "version": "0.2.0",
+  "schema_version": "1.1",
+  "module": "Multi-Layer Crypto Scanner",
+  "scan_target": "final_fixtures",
+  "overall_risk": "HIGH",
+  "scan_complete": true,
+  "summary": {
+    "libraries": 7,
+    "algorithms": 10,
+    "high_risk": 4,
+    "medium_risk": 1,
+    "low_risk": 5,
+    "files_scanned": 5,
+    "failed_files": 0,
+    "syntax_error_files": 0
+  },
+  "files": [
+    {
+      "file_path": "final_fixtures\\JavaInventory.java",
+      "language": "Java",
+      "imports": [
+        {
+          "library": "java.security.MessageDigest",
+          "line": 2
+        },
+        {
+          "library": "javax.crypto.Cipher",
+          "line": 3
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "SHA-1",
+          "function": "java.security.MessageDigest.getInstance",
+          "line": 7,
+          "risk": "MEDIUM",
+          "classification": "Deprecated for collision-sensitive uses",
+          "recommendation": "Review usage and migrate to an approved modern hash.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        },
+        {
+          "algorithm": "AES",
+          "function": "javax.crypto.Cipher.getInstance",
+          "line": 8,
+          "risk": "LOW",
+          "classification": "Review mode, key size and nonce handling",
+          "recommendation": "Verify mode, key length, nonce uniqueness and key management.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "MEDIUM",
+      "summary": {
+        "libraries": 2,
+        "algorithms": 2,
+        "high_risk": 0,
+        "medium_risk": 1,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    },
+    {
+      "file_path": "final_fixtures\\cpp_inventory.cpp",
+      "language": "C/C++",
+      "imports": [
+        {
+          "library": "openssl/evp.h",
+          "line": 2
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "DES",
+          "function": "EVP_des_cbc",
+          "line": 5,
+          "risk": "HIGH",
+          "classification": "Obsolete encryption algorithm",
+          "recommendation": "Plan migration to modern authenticated encryption.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        },
+        {
+          "algorithm": "SHA-256",
+          "function": "EVP_sha256",
+          "line": 6,
+          "risk": "LOW",
+          "classification": "Review application requirements",
+          "recommendation": "Review configuration and application requirements.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "HIGH",
+      "summary": {
+        "libraries": 1,
+        "algorithms": 2,
+        "high_risk": 1,
+        "medium_risk": 0,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    },
+    {
+      "file_path": "final_fixtures\\go_inventory.go",
+      "language": "Go",
+      "imports": [
+        {
+          "library": "crypto/md5",
+          "line": 5
+        },
+        {
+          "library": "crypto/sha512",
+          "line": 6
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "MD5",
+          "function": "crypto/md5.New",
+          "line": 10,
+          "risk": "HIGH",
+          "classification": "Insecure for collision-sensitive integrity",
+          "recommendation": "Review usage and migrate to an approved modern hash.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        },
+        {
+          "algorithm": "SHA-512",
+          "function": "crypto/sha512.New",
+          "line": 11,
+          "risk": "LOW",
+          "classification": "Review application requirements",
+          "recommendation": "Review configuration and application requirements.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "HIGH",
+      "summary": {
+        "libraries": 2,
+        "algorithms": 2,
+        "high_risk": 1,
+        "medium_risk": 0,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    },
+    {
+      "file_path": "final_fixtures\\python_inventory.py",
+      "language": "Python",
+      "imports": [
+        {
+          "library": "hashlib",
+          "line": 2
+        },
+        {
+          "library": "Crypto",
+          "line": 3
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "SHA-256",
+          "function": "digest",
+          "line": 6,
+          "risk": "LOW",
+          "classification": "Review application requirements",
+          "recommendation": "Review configuration and application requirements.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        },
+        {
+          "algorithm": "RSA",
+          "function": "RSA.generate",
+          "line": 7,
+          "risk": "HIGH",
+          "classification": "RSA key-size declaration below 2048 bits; review migration",
+          "recommendation": "Inventory dependencies and plan approved post-quantum migration.",
+          "quantum_status": "PUBLIC_KEY_MIGRATION_REVIEW",
+          "key_bits": 1024,
+          "byte_offset": null,
+          "evidence": "AST_CALL"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "HIGH",
+      "summary": {
+        "libraries": 2,
+        "algorithms": 2,
+        "high_risk": 1,
+        "medium_risk": 0,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    },
+    {
+      "file_path": "final_fixtures\\symbol_hints.o",
+      "language": "Binary",
+      "imports": [],
+      "algorithms": [
+        {
+          "algorithm": "MD5",
+          "function": "EVP_md5",
+          "line": 0,
+          "risk": "HIGH",
+          "classification": "Insecure for collision-sensitive integrity",
+          "recommendation": "Review usage and migrate to an approved modern hash.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": 359,
+          "evidence": "BINARY_SYMBOL_HINT"
+        },
+        {
+          "algorithm": "SHA-512",
+          "function": "EVP_sha512",
+          "line": 0,
+          "risk": "LOW",
+          "classification": "Review application requirements",
+          "recommendation": "Review configuration and application requirements.",
+          "quantum_status": "NOT_ASSESSED",
+          "key_bits": null,
+          "byte_offset": 367,
+          "evidence": "BINARY_SYMBOL_HINT"
+        }
+      ],
+      "syntax_errors": false,
+      "error": null,
+      "overall_risk": "HIGH",
+      "summary": {
+        "libraries": 0,
+        "algorithms": 2,
+        "high_risk": 1,
+        "medium_risk": 0,
+        "low_risk": 1,
+        "files_scanned": 1,
+        "failed_files": 0,
+        "syntax_error_files": 0
+      }
+    }
+  ],
+  "disclaimer": "Risk ratings are preliminary and context-dependent. Only supported patterns are detected. Binary symbol hints do not prove usage. Processing completeness is not detection coverage.",
+  "legacy_policy_passed": false,
+  "quantum_review_findings": 1
+}
