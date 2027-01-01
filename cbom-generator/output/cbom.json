@@ -1,41 +1,837 @@
 {
-  "bomFormat": "CycloneDX",
-  "specVersion": "1.7",
-  "version": 1,
-  "components": [
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto/md5",
-      "name": "MD5",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": ["digest"]
-        }
-      },
-      "evidence": {
-        "occurrences": [
-          { "location": "test_project/app.py", "line": 6 }
+    "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "serialNumber": "urn:uuid:0a2727c6-465f-4534-b3cf-1b2825722c6c",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2027-01-01T14:54:22.579419+00:00",
+        "component": {
+            "type": "application",
+            "bom-ref": "scan-target",
+            "name": "final_fixtures"
+        },
+        "properties": [
+            {
+                "name": "cryptobom-guard:scanner_version",
+                "value": "0.2.0"
+            },
+            {
+                "name": "cryptobom-guard:overall_risk",
+                "value": "HIGH"
+            },
+            {
+                "name": "cryptobom-guard:disclaimer",
+                "value": "Risk ratings are preliminary and context-dependent. Only supported patterns are detected. Binary symbol hints do not prove usage. Processing completeness is not detection coverage."
+            },
+            {
+                "name": "cryptobom-guard:relationship_basis",
+                "value": "Scanner-observed associations"
+            }
         ]
-      }
     },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto/sha-1",
-      "name": "SHA-1",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": ["digest"]
+    "components": [
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-1",
+            "name": "SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\JavaInventory.java"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "java.security.MessageDigest.getInstance"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "7"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "MEDIUM"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Deprecated for collision-sensitive uses"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review usage and migrate to an approved modern hash."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\JavaInventory.java"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Java"
+                }
+            ]
+        },
+        {
+            "type": "file",
+            "bom-ref": "file-1",
+            "name": "final_fixtures\\JavaInventory.java"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-2",
+            "name": "AES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\JavaInventory.java"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "javax.crypto.Cipher.getInstance"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "8"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "LOW"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Review mode, key size and nonce handling"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Verify mode, key length, nonce uniqueness and key management."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\JavaInventory.java"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Java"
+                }
+            ]
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-3",
+            "name": "DES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\cpp_inventory.cpp"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "EVP_des_cbc"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "5"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "HIGH"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Obsolete encryption algorithm"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Plan migration to modern authenticated encryption."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\cpp_inventory.cpp"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "C/C++"
+                }
+            ]
+        },
+        {
+            "type": "file",
+            "bom-ref": "file-2",
+            "name": "final_fixtures\\cpp_inventory.cpp"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-4",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\cpp_inventory.cpp"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "EVP_sha256"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "6"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "LOW"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Review application requirements"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review configuration and application requirements."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\cpp_inventory.cpp"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "C/C++"
+                }
+            ]
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-5",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\go_inventory.go"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "crypto/md5.New"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "10"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "HIGH"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Insecure for collision-sensitive integrity"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review usage and migrate to an approved modern hash."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\go_inventory.go"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Go"
+                }
+            ]
+        },
+        {
+            "type": "file",
+            "bom-ref": "file-3",
+            "name": "final_fixtures\\go_inventory.go"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-6",
+            "name": "SHA-512",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\go_inventory.go"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "crypto/sha512.New"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "11"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "LOW"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Review application requirements"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review configuration and application requirements."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\go_inventory.go"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Go"
+                }
+            ]
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-7",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\python_inventory.py"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "digest"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "6"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "LOW"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Review application requirements"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review configuration and application requirements."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\python_inventory.py"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Python"
+                }
+            ]
+        },
+        {
+            "type": "file",
+            "bom-ref": "file-4",
+            "name": "final_fixtures\\python_inventory.py"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-8",
+            "name": "RSA",
+            "cryptoProperties": {
+                "assetType": "algorithm"
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\python_inventory.py"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "RSA.generate"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "7"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "HIGH"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "RSA key-size declaration below 2048 bits; review migration"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Inventory dependencies and plan approved post-quantum migration."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "PUBLIC_KEY_MIGRATION_REVIEW"
+                },
+                {
+                    "name": "cryptobom-guard:key_bits",
+                    "value": "1024"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "AST_CALL"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\python_inventory.py"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Python"
+                }
+            ]
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-9",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\symbol_hints.o"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "EVP_md5"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "0"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "HIGH"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Insecure for collision-sensitive integrity"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review usage and migrate to an approved modern hash."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:byte_offset",
+                    "value": "359"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "BINARY_SYMBOL_HINT"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\symbol_hints.o"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Binary"
+                }
+            ]
+        },
+        {
+            "type": "file",
+            "bom-ref": "file-5",
+            "name": "final_fixtures\\symbol_hints.o"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto-finding-10",
+            "name": "SHA-512",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\symbol_hints.o"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:function",
+                    "value": "EVP_sha512"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "0"
+                },
+                {
+                    "name": "cryptobom-guard:risk",
+                    "value": "LOW"
+                },
+                {
+                    "name": "cryptobom-guard:classification",
+                    "value": "Review application requirements"
+                },
+                {
+                    "name": "cryptobom-guard:recommendation",
+                    "value": "Review configuration and application requirements."
+                },
+                {
+                    "name": "cryptobom-guard:quantum_status",
+                    "value": "NOT_ASSESSED"
+                },
+                {
+                    "name": "cryptobom-guard:byte_offset",
+                    "value": "367"
+                },
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "BINARY_SYMBOL_HINT"
+                },
+                {
+                    "name": "cryptobom-guard:file_path",
+                    "value": "final_fixtures\\symbol_hints.o"
+                },
+                {
+                    "name": "cryptobom-guard:language",
+                    "value": "Binary"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-1",
+            "name": "java.security.MessageDigest",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\JavaInventory.java"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "2"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-2",
+            "name": "javax.crypto.Cipher",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\JavaInventory.java"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "3"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-3",
+            "name": "openssl/evp.h",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\cpp_inventory.cpp"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "2"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-4",
+            "name": "crypto/md5",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\go_inventory.go"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "5"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-5",
+            "name": "crypto/sha512",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\go_inventory.go"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "6"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-6",
+            "name": "hashlib",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\python_inventory.py"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "2"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "library-import-7",
+            "name": "Crypto",
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "final_fixtures\\python_inventory.py"
+                    }
+                ]
+            },
+            "properties": [
+                {
+                    "name": "cryptobom-guard:evidence",
+                    "value": "IMPORT_REFERENCE"
+                },
+                {
+                    "name": "cryptobom-guard:line",
+                    "value": "3"
+                }
+            ]
         }
-      },
-      "evidence": {
-        "occurrences": [
-          { "location": "test_project/utils/security.py", "line": 7 }
-        ]
-      }
-    }
-  ]
+    ],
+    "dependencies": [
+        {
+            "ref": "scan-target",
+            "dependsOn": [
+                "file-1",
+                "file-2",
+                "file-3",
+                "file-4",
+                "file-5"
+            ]
+        },
+        {
+            "ref": "file-1",
+            "dependsOn": [
+                "crypto-finding-1",
+                "crypto-finding-2",
+                "library-import-1",
+                "library-import-2"
+            ]
+        },
+        {
+            "ref": "file-2",
+            "dependsOn": [
+                "crypto-finding-3",
+                "crypto-finding-4",
+                "library-import-3"
+            ]
+        },
+        {
+            "ref": "file-3",
+            "dependsOn": [
+                "crypto-finding-5",
+                "crypto-finding-6",
+                "library-import-4",
+                "library-import-5"
+            ]
+        },
+        {
+            "ref": "file-4",
+            "dependsOn": [
+                "crypto-finding-7",
+                "crypto-finding-8",
+                "library-import-6",
+                "library-import-7"
+            ]
+        },
+        {
+            "ref": "file-5",
+            "dependsOn": [
+                "crypto-finding-9",
+                "crypto-finding-10"
+            ]
+        }
+    ]
 }
